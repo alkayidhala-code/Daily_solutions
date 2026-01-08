@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حلول فورية يومية</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: center;
+    }
+
+    header {
+      background-color: rgba(255,255,255,0.8);
+      padding: 30px 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #ff6f61;
+      margin: 0;
+    }
+
+    .container {
+      margin: 50px auto;
+      max-width: 600px;
+      background-color: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 15px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6f61;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .solution-card {
+      background-color: #fff5f0;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      font-size: 1.1rem;
+      color: #333;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #ff6f61;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>مشكلتك؟ حلولها هنا خلال ثواني!</h1>
+  </header>
+
+  <div class="container">
+    <input type="text" id="problemInput" placeholder="اكتب مشكلتك هنا...">
+    <br>
+    <button onclick="getSolution()">احصل على الحل الآن!</button>
+
+    <div id="solutions"></div>
+  </div>
+
+  <footer>
+    تابعنا على:
+    <a href="#">فيسبوك</a> |
+    <a href="#">واتساب</a> |
+    <a href="#">تيك توك</a>
+  </footer>
+
+  <script>
+    const solutionsList = [
+      "💡 وصفة سريعة: معكرونة بالجبن خلال 10 دقائق",
+      "🎨 تصميم سريع: استخدم Canva، رابط مباشر",
+      "📚 تعلم سريع: كلمة انجليزية جديدة اليوم",
+      "🏋️‍♀️ نشاط بدني: 10 قفزات سريعة لتحريك الجسم",
+      "🧹 ترتيب سريع: رتب مكتبك خلال 5 دقائق",
+      "💬 نصيحة يومية: ابتسم لشخص حولك اليوم"
+    ];
+
+    function getSolution() {
+      const randomIndex = Math.floor(Math.random() * solutionsList.length);
+      const solution = solutionsList[randomIndex];
+      const solutionsDiv = document.getElementById('solutions');
+
+      const card = document.createElement('div');
+      card.className = 'solution-card';
+      card.innerText = solution;
+
+      solutionsDiv.prepend(card);
+    }
+  </script>
+
+</body>
+</html>
